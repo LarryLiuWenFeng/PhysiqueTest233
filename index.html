@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体质测试 · 传统养生文化自测</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{--red:#9e2b25;--red-deep:#761c17;--green:#214735;--green-deep:#142f24;--green-soft:#e7f0ea;--gold:#c8a25a;--gold-light:#f0ddb0;--paper:#f5ecd9;--ink:#38281b;}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(circle at 12% 6%, rgba(200,162,90,.28), transparent 30%),radial-gradient(circle at 90% 92%, rgba(33,71,53,.25), transparent 34%),repeating-linear-gradient(45deg, rgba(33,71,53,.03) 0 12px, transparent 12px 24px),var(--paper);color:var(--ink);padding:14px;line-height:1.75;}
+.wrap{max-width:480px;margin:0 auto;}
+.card{position:relative;background:#fffdf4;border:2px solid var(--green);border-radius:26px;padding:24px 18px 22px;box-shadow:0 16px 38px rgba(33,71,53,.22);overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:center;}
+.card::before,.card::after{content:"";position:absolute;width:110px;height:110px;border:3px solid var(--gold);opacity:.55;pointer-events:none;}
+.card::before{top:10px;left:10px;border-right:none;border-bottom:none;border-radius:18px 0 0 0;}
+.card::after{bottom:10px;right:10px;border-left:none;border-top:none;border-radius:0 0 18px 0;}
+.badge{display:inline-block;margin:0 auto 12px;background:var(--green);color:var(--gold-light);font-size:12px;letter-spacing:3px;padding:6px 18px;border-radius:999px;border:1px solid var(--gold);}
+.title-plaque{width:fit-content;margin:0 auto 8px;padding:10px 26px;background:linear-gradient(180deg,#c04438,var(--red-deep));border:2px solid var(--gold);border-radius:12px;box-shadow:0 5px 14px rgba(118,28,23,.3);}
+h1{color:#f9edcc;font-size:27px;letter-spacing:4px;text-align:center;}
+.sub{text-align:center;color:#6d5742;font-size:14px;margin:10px 0 12px;}
+.cover-art{width:100%;max-width:340px;height:auto;margin:2px auto 14px;display:block;}
+.hook{background:var(--green-soft);border:2px dashed var(--green);border-radius:18px;padding:14px 16px;font-size:15px;text-align:center;margin-bottom:12px;}
+.hook b{color:var(--red-deep);font-size:16px;}
+.tip{font-size:12.5px;color:#806b55;text-align:center;margin-bottom:16px;}
+.btn{display:block;width:100%;border:2px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,#c04438,var(--red-deep));color:#fff7e6;font-size:19px;font-weight:bold;letter-spacing:2px;padding:16px 0;cursor:pointer;box-shadow:0 8px 18px rgba(158,43,37,.32);}
+.btn:active{transform:translateY(1px);}
+.btn:disabled{filter:grayscale(.7);cursor:not-allowed;box-shadow:none;}
+.btn.green{background:linear-gradient(180deg,#356851,var(--green-deep));box-shadow:0 8px 18px rgba(33,71,53,.3);}
+.progress-wrap{margin-bottom:18px;}
+.progress-text{font-size:13px;color:var(--green);text-align:center;margin-bottom:8px;letter-spacing:1px;}
+.progress-bar{height:12px;background:#eee2cb;border-radius:999px;overflow:hidden;border:1px solid #e0d1b4;}
+.progress-inner{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--red));transition:width .25s;}
+.q{font-size:19px;font-weight:bold;margin-bottom:18px;color:var(--red-deep);line-height:1.6;}
+.opt{display:block;width:100%;text-align:left;background:#fbf6ea;border:1.5px solid #e2d4ba;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:15px;cursor:pointer;}
+.opt:hover{border-color:var(--green);background:var(--green-soft);}
+.scroll-card{position:relative;background:linear-gradient(180deg,#fff8e8,#f7ecd4);border:2px solid var(--gold);border-radius:20px;padding:24px 18px 20px;margin-bottom:16px;}
+.result-seal{width:80px;height:80px;margin:0 auto 12px;border:3px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:bold;font-size:13px;text-align:center;transform:rotate(-8deg);background:rgba(255,255,255,.5);}
+.result-title{text-align:center;font-size:24px;color:var(--red-deep);margin-bottom:12px;letter-spacing:1px;}
+.result-box{background:#fffdf6;border-left:5px solid var(--green);border-radius:12px;padding:15px;font-size:15px;}
+.advice-wrap{margin-top:14px;}
+.advice-item{background:#fffdf6;border:1px solid #e6d7b8;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;}
+.advice-label{display:inline-block;color:#fff7e6;background:var(--green);border-radius:999px;padding:2px 10px;font-size:12px;margin-bottom:6px;letter-spacing:1px;}
+.comment-panel{display:none;margin-top:14px;background:linear-gradient(180deg,#fff8e8,#f5e6c8);border:2px solid var(--gold);border-radius:18px;padding:18px 16px;text-align:center;}
+.comment-panel.show{display:block;animation:pop .35s ease;}
+@keyframes pop{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+.comment-text{font-size:18px;font-weight:bold;color:var(--green-deep);letter-spacing:1px;margin:10px 0;background:#fff;border:2px dashed var(--green);border-radius:12px;padding:10px;}
+.foot{margin-top:16px;font-size:11.5px;color:#94816c;text-align:center;}
+.hide{display:none;}
+.toast{position:fixed;left:50%;bottom:18%;transform:translateX(-50%);background:rgba(20,47,36,.92);color:#fff7e6;padding:10px 18px;border-radius:999px;font-size:14px;z-index:120;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap;max-width:88%;text-align:center;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div id="pageCover">
+      <div class="badge">《黄帝内经》养生文化参考</div>
+      <div class="title-plaque"><h1>体质测试</h1></div>
+      <div class="sub">三十六道生活小题 · 脾胃 · 肠道 · 睡眠 · 情绪</div>
+      <svg class="cover-art" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 230 Q60 180 120 220 T240 210 T360 225 V300 H0Z" fill="#214735" opacity=".18"/>
+        <path d="M0 248 Q70 205 140 240 T280 232 T360 245 V300 H0Z" fill="#214735" opacity=".25"/>
+        <rect x="92" y="142" width="176" height="104" rx="12" fill="#9e2b25" stroke="#c8a25a" stroke-width="4"/>
+        <rect x="82" y="120" width="196" height="32" rx="9" fill="#c04438" stroke="#c8a25a" stroke-width="4"/>
+        <rect x="168" y="142" width="24" height="104" fill="#c8a25a"/>
+        <rect x="92" y="178" width="176" height="18" fill="#c8a25a"/>
+        <circle cx="180" cy="132" r="8" fill="#f0ddb0"/>
+      </svg>
+      <div class="hook">看看脾胃、肠道、睡眠、情绪与日常身心习惯<br>建立<b>早预防、早养生</b>的意识</div>
+      <div class="tip">传统养生文化趣味自测，不是医疗诊断或体质判定。</div>
+      <button class="btn" id="startBtn">开始测试</button>
+    </div>
+    <div id="pageQuiz" class="hide">
+      <div class="progress-wrap">
+        <div class="progress-text" id="progressText"></div>
+        <div class="progress-bar"><div class="progress-inner" id="progressInner"></div></div>
+      </div>
+      <div class="q" id="questionText"></div>
+      <div id="optionBox"></div>
+    </div>
+    <div id="pageResult" class="hide">
+      <div class="scroll-card">
+        <div class="result-seal">日常<br>参考</div>
+        <div class="result-title" id="resultName"></div>
+        <div class="result-box" id="resultDesc"></div>
+        <div class="advice-wrap">
+          <div class="advice-item"><div class="advice-label">总纲</div><div id="adviceIntro"></div></div>
+          <div class="advice-item"><div class="advice-label">脾胃肠道</div><div id="adviceDiet"></div></div>
+          <div class="advice-item"><div class="advice-label">睡眠作息</div><div id="adviceLife"></div></div>
+          <div class="advice-item"><div class="advice-label">情绪</div><div id="adviceMood"></div></div>
+          <div class="advice-item"><div class="advice-label">日常活动</div><div id="adviceCare"></div></div>
+        </div>
+      </div>
+      <button class="btn green" id="commentBtn">如需更详细的，免费看体质</button>
+      <div class="comment-panel" id="commentPanel">
+        <div style="font-weight:bold;color:var(--red-deep);font-size:17px;">可以在评论区留言</div>
+        <div class="comment-text">我要看体质</div>
+        <div style="font-size:12px;color:#806b55;">仅作传统文化交流，不替代面诊。</div>
+      </div>
+      <div class="foot">本页面为传统养生文化趣味参考，不提供医疗诊断、治疗或个体化方案。如有持续不适，请及时到正规医疗机构就诊。</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var questions = [
+  {t:"pinghe",q:"平时胃口、排便整体比较稳定吗？",o:["一直比较稳定","多数稳定","偶尔波动","经常不舒服"]},
+  {t:"pinghe",q:"多数日子睡得踏实、醒来有精神吗？",o:["基本是","经常是","偶尔是","很少"]},
+  {t:"pinghe",q:"情绪总体平稳，不容易大起大落吗？",o:["基本是","经常是","偶尔是","很少"]},
+  {t:"pinghe",q:"日常活动后恢复得比较快吗？",o:["很快","比较快","一般","很难缓过来"]},
+
+  {t:"qixu",q:"稍微吃多一点就容易疲惫、犯困吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"qixu",q:"饭后容易乏力、不想动吗？",o:["经常","偶尔","很少","很有精神"]},
+  {t:"qixu",q:"稍微活动就觉得气不够、心慌一下吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"qixu",q:"长期睡不够后，食欲和精神明显变差吗？",o:["经常","偶尔","很少","不会"]},
+
+  {t:"yangxu",q:"吃凉的后，肚子容易隐痛或不舒服吗？",o:["经常","偶尔","很少","很喜欢凉的"]},
+  {t:"yangxu",q:"手脚常年偏凉，尤其天冷时？",o:["一年四季都凉","天冷才凉","偶尔","温热"]},
+  {t:"yangxu",q:"大便偏稀、不成形的时候多吗？",o:["经常","偶尔","很少","偏干"]},
+  {t:"yangxu",q:"夜里容易被冷醒、脚暖不热吗？",o:["经常","偶尔","很少","不会"]},
+
+  {t:"yinxu",q:"口干、胃里隐隐嘈杂的时候多吗？",o:["经常","偶尔","很少","没有"]},
+  {t:"yinxu",q:"夜里睡着后出汗、醒后口干吗？",o:["经常","偶尔","很少","没有"]},
+  {t:"yinxu",q:"大便偏干，需要用力才排得出吗？",o:["经常","偶尔","很少","顺畅"]},
+  {t:"yinxu",q:"熬夜后容易心烦、燥热、睡不踏实吗？",o:["经常","偶尔","很少","不会"]},
+
+  {t:"tanshi",q:"嘴里发黏、痰多、饭后昏沉吗？",o:["经常","偶尔","很少","清爽"]},
+  {t:"tanshi",q:"肚子松软，吃一点就胀吗？",o:["很明显","有点","不太会","很紧致"]},
+  {t:"tanshi",q:"大便黏马桶、冲不干净吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"tanshi",q:"睡再久也觉得身体沉、不清爽吗？",o:["经常","偶尔","很少","很轻快"]},
+
+  {t:"shire",q:"口苦、口气重，早上更明显吗？",o:["经常","偶尔","很少","没有"]},
+  {t:"shire",q:"脸上、头发容易出油或长痘吗？",o:["非常容易","有点","很少","偏干"]},
+  {t:"shire",q:"大便黏腻、排完还有不尽感吗？",o:["经常","偶尔","很少","没有"]},
+  {t:"shire",q:"天热或吃辣后容易烦躁、小便偏黄吗？",o:["经常","偶尔","很少","不会"]},
+
+  {t:"xueyu",q:"肚子或身体固定位置有刺痛感吗？",o:["经常","偶尔","很少","没有"]},
+  {t:"xueyu",q:"久坐后胸闷、肩背发紧明显吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"xueyu",q:"脸色偏暗、嘴唇颜色偏深吗？",o:["比较明显","有点","正常","红润"]},
+  {t:"xueyu",q:"活动少时，整个人更闷、更沉吗？",o:["经常","偶尔","很少","不会"]},
+
+  {t:"qiyu",q:"压力一大，胃就胀、吃不下吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"qiyu",q:"心里有事时，容易嗳气、两胁发闷吗？",o:["经常","偶尔","很少","没有"]},
+  {t:"qiyu",q:"睡前反复想事、很难停下来吗？",o:["经常","偶尔","很少","倒头就睡"]},
+  {t:"qiyu",q:"情绪低落时，更想拖着不活动吗？",o:["经常","偶尔","很少","反而想走"]},
+
+  {t:"tebing",q:"换季、花粉、灰尘多时容易打喷嚏、鼻塞吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"tebing",q:"接触某些食物、气味或衣物后容易起痒疹吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"tebing",q:"天气一变，皮肤或鼻子就容易有反应吗？",o:["经常","偶尔","很少","不会"]},
+  {t:"tebing",q:"小时候到现在，对一些东西一直比较敏感吗？",o:["很多","有一些","很少","基本没有"]}
+];
+var commonIntro = "参考中医常见的九种体质文化说法，结合脾胃、肠道、睡眠和情绪做生活观察。这里只是趣味自测，不是正式体质判定，也不是诊疗方案。";
+var resultText = {
+  pinghe:{name:"平和质倾向 · 状态较稳",desc:"从日常表现看，胃口、排便、睡眠和情绪相对稳定，恢复也较快，是传统养生中比较看重的状态。",diet:"继续保持三餐规律，不暴饮暴食，少长期重油重辣。",life:"作息尽量固定，别长期熬夜，保持适度活动。",mood:"维持现有节奏，多晒太阳、多和人交流。",care:"定期观察身体变化，不要因为状态好就长期透支。"},
+  qixu:{name:"气虚质倾向 · 细养脾胃",desc:"从日常表现看，更容易饭后乏力、不耐劳累，重点是别长期硬耗，不等于正式判定。",diet:"吃温热、规律的三餐，少节食，不靠咖啡浓茶硬撑。",life:"不熬夜，避免过度运动和大量出汗，睡眠先稳住。",mood:"少过度操心，把事情分轻重，别一次扛太多。",care:"换季注意颈背、腹部保暖；长期乏力、心慌气短要做正规评估。"},
+  yangxu:{name:"阳虚质倾向 · 避寒就温",desc:"从日常表现看，更怕冷、吃凉后容易不舒服，传统养生会提醒护暖，不能据此判定。",diet:"少吃生冷冰品，早餐尽量吃，饭菜以温热熟食为主。",life:"注意腰腹、腿脚和后背保暖，少直吹冷风，多晒太阳。",mood:"白天多晒、多走，不要总窝在阴暗处。",care:"运动到微微发热即可；持续便稀、怕冷或精神很差时及时就医。"},
+  yinxu:{name:"阴虚质倾向 · 清润少燥",desc:"从日常表现看，更容易有干、热、嘈杂的感觉，传统养生会提醒少熬夜、少动火，不等于正式判定。",diet:"少烧烤、油炸、烈酒、重辣和夜宵，多喝温水，饮食清淡。",life:"尽量早睡，少长时间暴晒和大量出汗，卧室别太干。",mood:"少急躁，情绪不要大起大落，可以慢走、静坐。",care:"先稳作息，不要盲目进补；长期口干、盗汗、便秘明显时就医排查。"},
+  tanshi:{name:"痰湿质倾向 · 清淡多动",desc:"从日常表现看，容易觉得身体沉、不清爽，常和饮食不节、活动不足有关，不是医疗结论。",diet:"少甜、少油、少奶茶、少酒和夜宵，晚餐早一点、少一点。",life:"别久坐久躺，每天安排走动，居住环境保持干燥通风。",mood:"越昏沉越容易躺，先从短时间出门、晒太阳开始。",care:"用温和运动循序渐进；体重、血糖、血脂等有顾虑时做正规评估。"},
+  shire:{name:"湿热质倾向 · 清淡通畅",desc:"从日常表现看，容易有油、黏、烦、口苦等困扰，传统养生会提醒清淡、透气、通畅，不是诊断。",diet:"少辣、酒、烧烤、甜腻和重油重盐，多喝水，保持规律排便。",life:"少久坐闷热，衣物和床品保持干爽，少熬夜，出汗后及时清洁。",mood:"烦躁时先慢半拍，少在情绪上头时做决定。",care:"注意二便通畅；皮肤、消化、泌尿等方面反复不适时到正规科室就诊。"},
+  xueyu:{name:"血瘀质倾向 · 宜动不宜久",desc:"从日常表现看，久坐、久闷后更容易发紧发沉，传统养生重视活动与通畅，但不能据此判断。",diet:"少冰，少长期高油重口，三餐规律，别让生活长期紧绷。",life:"避免久坐、久冻，定时起身活动，四肢注意保暖。",mood:"长期压抑时多沟通、多出门，别把情绪一直压着。",care:"快走、拉伸更适合日常；固定位置反复刺痛、青紫或经期异常要及时检查。"},
+  qiyu:{name:"气郁质倾向 · 舒展为先",desc:"从日常表现看，压力、情绪和身体感受容易互相影响，常见于容易紧张、憋闷的生活状态，不等于医学诊断。",diet:"三餐定时，别饿过头也别吃撑；少冰饮、烈酒和重辣，晚餐清淡。",life:"避免熬夜和昼夜颠倒，固定时间上床，睡前少刷刺激性内容。",mood:"少一个人反复琢磨，先离开发闷的环境，晒晒太阳、慢慢走。",care:"可做拉伸、慢呼吸；若胸闷、心慌反复出现，要及时正规检查。"},
+  tebing:{name:"特禀质倾向 · 留意敏感",desc:"从日常表现看，对季节、气味、食物或接触物更敏感，传统养生会提醒避开明显诱因，不等于正式判定。",diet:"留意吃了会明显不舒服的东西，不盲目忌口，也不试不明偏方。",life:"换季、花粉多、灰尘大时做好通风和防护，被褥勤晒。",mood:"不要因为反复敏感过度焦虑，记录诱因更重要。",care:"若反复鼻塞、皮疹、喘憋或严重不适，及时到正规科室评估。"}
+};
+var scores={},current=0;
+function $(id){return document.getElementById(id);}
+function showPage(name){["pageCover","pageQuiz","pageResult"].forEach(function(p){$(p).classList.add("hide");});$(name).classList.remove("hide");}
+function renderQuestion(){
+  var item=questions[current];
+  $("progressText").textContent="第 "+(current+1)+" / "+questions.length+" 题";
+  $("progressInner").style.width=(current/questions.length*100)+"%";
+  $("questionText").textContent=item.q;
+  var box=$("optionBox");box.innerHTML="";
+  item.o.forEach(function(text){
+    var b=document.createElement("button");b.className="opt";b.textContent=text;
+    b.onclick=function(){scores[item.t]=(scores[item.t]||0)+1;current++;if(current<questions.length){renderQuestion();}else{$("progressInner").style.width="100%";showResult();}};
+    box.appendChild(b);
+  });
+}
+function showResult(){
+  var best="pinghe",max=-1;
+  Object.keys(resultText).forEach(function(k){if((scores[k]||0)>max){max=scores[k]||0;best=k;}});
+  var d=resultText[best];
+  $("resultName").textContent=d.name;$("resultDesc").textContent=d.desc;
+  $("adviceIntro").textContent=commonIntro;$("adviceDiet").textContent=d.diet;$("adviceLife").textContent=d.life;$("adviceMood").textContent=d.mood;$("adviceCare").textContent=d.care;
+  try{localStorage.setItem("daily_state_done","1");}catch(e){}
+  showPage("pageResult");
+}
+function init(){
+  var done=false;try{done=localStorage.getItem("daily_state_done")==="1";}catch(e){}
+  if(done){$("startBtn").textContent="本机已看过";$("startBtn").disabled=true;}
+  $("startBtn").onclick=function(){current=0;scores={};showPage("pageQuiz");renderQuestion();};
+  $("commentBtn").onclick=function(){$("commentPanel").classList.add("show");$("commentBtn").textContent="如需更详细的，免费看体质";};
+}
+init();
+</script>
+</body>
+</html>
